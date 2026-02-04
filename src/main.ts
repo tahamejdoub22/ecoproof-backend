@@ -112,6 +112,11 @@ async function bootstrap() {
         persistAuthorization: true,
         tagsSorter: 'alpha',
         operationsSorter: 'alpha',
+        docExpansion: 'none',
+        filter: true,
+        displayRequestDuration: true,
+        syntaxHighlight: { theme: 'monokai' },
+        tryItOutEnabled: true,
       },
     });
   }
