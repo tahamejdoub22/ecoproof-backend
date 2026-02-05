@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, BadRequestException } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import * as compression from 'compression';
@@ -60,9 +60,10 @@ async function bootstrap() {
       exceptionFactory: (errors) => {
         const messages = errors.map((error) => {
           const constraints = Object.values(error.constraints || {});
-          return `${error.property}: ${constraints.join(', ')}`;
+          // Format: "field|message" - for easy parsing by the exception filter
+          return `${error.property}|${constraints.join('. ')}`;
         });
-        return new ValidationPipe().createExceptionFactory()(errors);
+        return new BadRequestException(messages);
       },
     }),
   );

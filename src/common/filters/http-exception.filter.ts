@@ -56,6 +56,16 @@ export class HttpExceptionFilter implements ExceptionFilter {
           message = 'Validation failed';
           details = {
             fields: responseObj.message.map((msg: string) => {
+              // Check for "field|message" format (from ValidationPipe)
+              if (msg.includes('|')) {
+                const [field, ...rest] = msg.split('|');
+                return {
+                  field,
+                  message: rest.join('|'),
+                };
+              }
+
+              // Fallback for other errors
               const match = msg.match(/^(\w+)\s/);
               return {
                 field: match ? match[1] : 'unknown',
